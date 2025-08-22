@@ -1,0 +1,204 @@
+/* Reset & Box sizing */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+
+
+}
+
+/* Body & container setup */
+html, body {
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #333;
+  padding: 20px;
+}
+
+/* Container styling */
+.container {
+  background: #ffffff;
+  max-width: 600px;
+  width: 100%;
+  padding: 2.5rem 3rem;
+ 
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(126, 18, 18, 0.05);
+  text-align: center;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* Subtle scale effect on hover */
+.container:hover {
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+  transform: scale(1.02);
+}
+
+/* Heading styling */
+h1 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #7b61ff, #5c47cc, #7b61ff);
+  background-size: 200% 200%;
+
+  -webkit-background-clip: text;
+  background-clip: text;       /* for Firefox */
+  -webkit-text-fill-color: transparent;
+  color: transparent;          /* fallback */
+
+  animation: fadeInDown 1s ease forwards, gradientShift 4s ease-in-out infinite;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 3px 10px rgba(123, 97, 255, 0.6);
+  opacity: 0;                  /* starts hidden, fadeInDown anim will show */
+}
+
+/* Test Text */
+#test-text {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  padding: 20px;
+  background: #eef2f7;
+  border-left: 6px solid #7b61ff;
+  border-radius: 12px;
+  color: #4a4a4a;
+  user-select: none;
+  box-shadow: inset 0 0 8px rgba(123, 97, 255, 0.15);
+  transition: background-color 0.3s ease;
+}
+
+/* Textarea */
+textarea {
+  width: 100%;
+  height: 130px;
+  font-size: 1.1rem;
+  padding: 15px 20px;
+  border-radius: 12px;
+  border: 2px solid #d7d9de;
+  background: #fff;
+  resize: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  font-weight: 500;
+  color: #2d2d2d;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #7b61ff;
+  box-shadow: 0 0 8px rgba(123, 97, 255, 0.4);
+}
+
+/* Result */
+#result {
+  margin-top: 1.8rem;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #7b61ff;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  pointer-events: none;
+}
+
+#result.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Button */
+button {
+  margin-top: 2rem;
+  padding: 14px 32px;
+  background: #7b61ff;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(123, 97, 255, 0.35);
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Button hover with scaling */
+button:hover {
+  background: #5c47cc;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 25px rgba(92, 71, 204, 0.5);
+}
+
+/* Timer - if used */
+#timer {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  color: #999;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .container {
+    padding: 1.8rem 2rem;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  #test-text {
+    font-size: 1.1rem;
+    padding: 15px;
+  }
+
+  textarea {
+    height: 110px;
+    font-size: 1rem;
+    padding: 12px 16px;
+  }
+
+  button {
+    font-size: 1rem;
+    padding: 12px 25px;
+  }
+}
